@@ -1,122 +1,416 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState } from "react";
+
+import {
+  Gamepad2,
+  Layers3,
+  Box,
+  FileText,
+  ArrowUpRight,
+  ArrowRight,
+  Code,
+  Briefcase,
+  Mail,
+  Sparkles,
+  X,
+} from "lucide-react";
+
+import ParticleBackground from "./components/ParticleBackground";
+import WorldPage from "./pages/WorldPage";
+
+import "./App.css";
+
+const categories = [
+  {
+    id: "games",
+    title: "Games",
+    description: "Play. Explore. Experience.",
+    icon: Gamepad2,
+  },
+  {
+    id: "shaders",
+    title: "Shaders",
+    description: "Beyond the surface.",
+    icon: Layers3,
+  },
+  {
+    id: "3d-art",
+    title: "3D Art",
+    description: "Bringing imagination to form.",
+    icon: Box,
+  },
+  {
+    id: "vfx",
+    title: "Visual Effects",
+    description: "Making magic in real time.",
+    icon: Sparkles,
+  },
+];
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activePage, setActivePage] = useState("home");
+
+  const openPage = (page) => {
+    setActivePage(page);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
+  };
+
+  const selectedCategory = categories.find(
+    (category) => category.id === activePage
+  );
+
+  // SCREEN 2 — IMMERSIVE WORLD
+
+  if (activePage === "world") {
+    return <WorldPage openPage={openPage} />;
+  }
+
+  // SCREEN 1 — MAIN PORTFOLIO
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <div className="portfolio">
+
+      {/* Background */}
+
+      <div className="portfolio-background" />
+
+      <ParticleBackground />
+
+      {/* Navigation */}
+
+      <header className="navbar">
+
         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          className="logo"
+          onClick={() => openPage("home")}
         >
-          Count is {count}
+          M <span>/</span> TG
         </button>
-      </section>
 
-      <div className="ticks"></div>
+        <nav>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <button onClick={() => openPage("home")}>
+            Home
+          </button>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <button onClick={() => openPage("games")}>
+            Games
+          </button>
+
+          <button onClick={() => openPage("shaders")}>
+            Shaders
+          </button>
+
+          <button onClick={() => openPage("3d-art")}>
+            3D Art
+          </button>
+
+          <button onClick={() => openPage("toolkit")}>
+            Toolkit
+          </button>
+
+          <button onClick={() => openPage("about")}>
+            About
+          </button>
+
+          <button onClick={() => openPage("contact")}>
+            Contact
+          </button>
+
+        </nav>
+
+      </header>
+
+      {activePage === "home" ? (
+
+        <main className="home-page">
+
+          {/* Hero Section */}
+
+          <section className="hero">
+
+            <div className="hero-content">
+
+              <div className="eyebrow">
+                HEY, I'M
+              </div>
+
+              <h1 className="portfolio-name">
+                Meghana <span>TG.</span>
+              </h1>
+
+              <div className="professional-title">
+
+                TECHNICAL ARTIST
+
+                <span> / </span>
+
+                GAME DESIGNER
+
+              </div>
+
+              <p className="hero-description">
+
+                Creating games, exploring technology,
+                and turning imagination into playable
+                worlds.
+
+              </p>
+
+              {/* Main Buttons */}
+
+              <div className="hero-actions">
+
+                <button
+                  className="btn primary"
+                  onClick={() => openPage("world")}
+                >
+                  Dive In
+                  <ArrowRight size={18} />
+                </button>
+
+                <button
+                  className="btn secondary"
+                  onClick={() => openPage("games")}
+                >
+                  <Gamepad2 size={18} />
+                  Games
+                </button>
+
+                <button
+                  className="btn secondary"
+                  onClick={() => openPage("shaders")}
+                >
+                  <Layers3 size={18} />
+                  Shaders
+                </button>
+
+                <button
+                  className="btn secondary"
+                  onClick={() => openPage("3d-art")}
+                >
+                  <Box size={18} />
+                  3D Art
+                </button>
+
+                <button
+                  className="btn secondary"
+                  onClick={() => openPage("resume")}
+                >
+                  <FileText size={18} />
+                  Resume / CV
+                </button>
+
+              </div>
+
+              {/* Social Links */}
+
+              <div className="social-links">
+
+                <a
+                  href="https://github.com/mayixvi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Code size={16} />
+                  GitHub
+                  <ArrowUpRight size={12} />
+                </a>
+
+                <button
+                  onClick={() => openPage("contact")}
+                >
+                  <Briefcase size={16} />
+                  LinkedIn
+                </button>
+
+                <button
+                  onClick={() => openPage("contact")}
+                >
+                  <Mail size={16} />
+                  Email
+                </button>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* Featured Work */}
+
+          <section className="featured">
+
+            <div className="section-heading">
+
+              <h2>Featured Work</h2>
+
+              <div className="heading-line" />
+
+              <span>04 / HIGHLIGHTS</span>
+
+            </div>
+
+            <div className="featured-grid">
+
+              {categories.map((category, index) => {
+
+                const Icon = category.icon;
+
+                return (
+
+                  <button
+                    key={category.id}
+                    className={`featured-card ${category.id}`}
+                    onClick={() => openPage(category.id)}
+                  >
+
+                    <div className="card-preview">
+
+                      <span className="card-number">
+                        0{index + 1}
+                      </span>
+
+                      <Icon
+                        size={64}
+                        strokeWidth={1}
+                      />
+
+                    </div>
+
+                    <div className="card-content">
+
+                      <h3>{category.title}</h3>
+
+                      <p>{category.description}</p>
+
+                      <div className="card-footer">
+
+                        <span>Explore Work</span>
+
+                        <ArrowUpRight size={18} />
+
+                      </div>
+
+                    </div>
+
+                  </button>
+
+                );
+
+              })}
+
+            </div>
+
+          </section>
+
+          {/* Footer */}
+
+          <footer className="home-footer">
+
+            <span>FROM PIXELS TO WORLDS</span>
+
+            <span>ART × CODE × PLAY</span>
+
+          </footer>
+
+        </main>
+
+      ) : (
+
+        /* Internal Pages */
+
+        <main className="category-page">
+
+          <button
+            className="close-page"
+            onClick={() => openPage("home")}
+            aria-label="Return to homepage"
+          >
+            <X size={24} />
+          </button>
+
+          {selectedCategory ? (
+
+            <section>
+
+              <h1>{selectedCategory.title}</h1>
+
+              <p>{selectedCategory.description}</p>
+
+            </section>
+
+          ) : activePage === "toolkit" ? (
+
+            <section>
+
+              <Code size={48} />
+
+              <h1>Toolkit</h1>
+
+              <p>
+                Interactive experiments and creative tools.
+              </p>
+
+            </section>
+
+          ) : activePage === "resume" ? (
+
+            <section>
+
+              <FileText size={48} />
+
+              <h1>Resume / CV</h1>
+
+              <p>
+                Resume viewer will be added here.
+              </p>
+
+            </section>
+
+          ) : activePage === "about" ? (
+
+            <section>
+
+              <h1>About Me</h1>
+
+              <p>
+                Technical Artist & Game Designer
+              </p>
+
+            </section>
+
+          ) : (
+
+            <section>
+
+              <h1>Contact</h1>
+
+              <p>
+                Let's create something together.
+              </p>
+
+            </section>
+
+          )}
+
+          <button
+            className="btn secondary"
+            onClick={() => openPage("home")}
+          >
+            Back to Home
+          </button>
+
+        </main>
+
+      )}
+
+    </div>
+  );
 }
 
-export default App
+export default App;
