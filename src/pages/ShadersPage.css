@@ -1,0 +1,132 @@
+.shaders-page {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0 90px;
+}
+
+.shaders-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shaders-back:hover {
+  color: var(--accent-light);
+}
+
+.shaders-page h1 {
+  margin-top: 22px;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.shaders-intro {
+  margin: 10px 0 36px;
+
+  font-size: 17px;
+  line-height: 1.7;
+  color: #c4c3c0;
+}
+
+.shader-piece + .shader-piece {
+  margin-top: 80px;
+}
+
+.shader-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.shader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 16px;
+}
+
+.shader-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.shader-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+
+  font-size: 14px;
+  color: var(--accent-light);
+}
+
+.shader-control input[type='range'] {
+  width: 150px;
+  accent-color: var(--accent);
+}
+
+.shader-control input[type='color'] {
+  width: 46px;
+  height: 32px;
+  padding: 2px;
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.shader-text {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px 40px;
+
+  margin-top: 24px;
+}
+
+.shader-text h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.shader-text p {
+  max-width: 60ch;
+
+  font-size: 16px;
+  line-height: 1.7;
+  color: #c4c3c0;
+}
+
+.shader-text .shader-techniques {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .shader-canvas {
+    aspect-ratio: 4 / 5;
+  }
+
+  .shader-text {
+    grid-template-columns: 1fr;
+  }
+}

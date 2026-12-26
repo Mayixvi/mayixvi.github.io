@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import {
   Gamepad2,
@@ -19,6 +19,9 @@ import ParticleBackground from "./components/ParticleBackground";
 import WorldPage from "./pages/WorldPage";
 
 import "./App.css";
+
+// Loaded only when someone opens it, because Three.js is a big download.
+const ShadersPage = lazy(() => import("./pages/ShadersPage"));
 
 const categories = [
   {
@@ -319,6 +322,12 @@ function App() {
           </footer>
 
         </main>
+
+      ) : activePage === "shaders" ? (
+
+        <Suspense fallback={null}>
+          <ShadersPage openPage={openPage} />
+        </Suspense>
 
       ) : (
 
